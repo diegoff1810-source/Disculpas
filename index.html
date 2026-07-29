@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-<title> Susy 🎈</title>
+<title>Para Susy 🎈</title>
 
 <style>
   :root {
@@ -179,9 +179,10 @@
     <!-- PASO 1: Mensaje de Disculpa e Invitación -->
     <div id="step-1" class="step active">
       <h1>🎈 Una aventura juntos... 🎈</h1>
-      <p>Susy, lamento mucho que hayamos pasado por este momento difícil. No quería que una discusión opacara lo bonito que estamos construyendo ni estos <b>5 meses</b> juntos.</p>
-      <p>Ninguna relación es perfecta, pero de verdad quiero hacer las cosas bien contigo, aprender y darle a nuestro proyecto todo el sentido y amor que merece.</p>
-      <p>Me gustaría mucho que nos regalemos un momento bonito para reconectar a la distancia. ¿Me acompañarías a ver <span class="highlight-text">Up</span> juntos?</p>
+      <p>Mi vida, lamento mucho que nuevamente hayamos pasado por un momento difícil. En ningún momento creí que pudiéramos llegar a este momento y que una discusión pudiera opacar lo bonito de lo vivido y construido en estos <b>5 meses</b> juntos.</p>
+      <p>Entiendo que ninguna relación es perfecta, pero de verdad quiero hacer las cosas bien contigo, así como lo mencioné desde el primer día, ¿recuerdas?</p>
+      <p>Quiero aprender y darle a nuestro proyecto, todo el sentido y amor que merece.</p>
+      <p>Me encantaría que nos regalemos un bonito momento para disfrutar juntos. ¿Me acompañarías a ver <span class="highlight-text">UP</span> juntos?</p>
       
       <div id="buttons-area">
         <button class="btn-yes" type="button" onclick="showStep('step-date')">Sí, me gustaría verla contigo ❤️</button>
@@ -191,9 +192,10 @@
     <!-- PASO 2: Selección de Fecha/Hora para el Calendario -->
     <div id="step-date" class="step">
       <h2>📅 Elijamos el momento</h2>
-      <p>Selecciona el día y la hora en la que te sientas lista y con espacio para que nos conectemos a verla juntos:</p>
+      <p>Selecciona el día y la hora en la que te sientas lista para conectarnos a verla juntos:</p>
       
-      <input type="datetime-local" id="customDateTime" value="2026-07-28T19:00">
+      <!-- Fecha predeterminada: 30 de Julio de 2026 a las 6:00 PM (18:00) -->
+      <input type="datetime-local" id="customDateTime" value="2026-07-30T18:00">
       
       <button class="action-btn" onclick="scheduleDate()">Agendar en el calendario 📅</button>
     </div>
@@ -297,6 +299,10 @@ END:VCALENDAR`;
       endDate
     );
   }
+</script>
+
+</body>
+</html>
 </script>
 
 </body>
