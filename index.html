@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title> Susy 🎈</title>
+
+<style>
+  :root {
+    --bg-dark: #0f0c20;
+    --gold: #ffd700;
+    --gold-light: #fff099;
+    --soft-red: #d9534f;
+  }
+
+  html, body { 
+    height: 100%; 
+    margin: 0; 
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: radial-gradient(circle at center, #1a0f1d 0%, #050208 100%);
+    color: #fff;
+    overflow-x: hidden;
+    position: relative;
+  }
+
+  /* Fondo de estrellas */
+  #stars { position: fixed; inset: 0; z-index: 1; pointer-events: none; }
+  .star {
+    position: absolute;
+    background: #fff;
+    border-radius: 50%;
+    opacity: 0.8;
+    animation: twinkle linear infinite;
+  }
+  @keyframes twinkle {
+    0%, 100% { opacity: 0.2; transform: scale(0.8); }
+    50% { opacity: 1; transform: scale(1.2); }
+  }
+
+  /* Animación de Globos flotantes estilo Up */
+  .balloon-container {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 2;
+    overflow: hidden;
+  }
+  .balloon {
+    position: absolute;
+    bottom: -100px;
+    width: 30px;
+    height: 40px;
+    border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+    animation: floatUp 8s linear infinite;
+    opacity: 0.7;
+  }
+  .balloon::after {
+    content: "";
+    position: absolute;
+    bottom: -12px;
+    left: 50%;
+    width: 1px;
+    height: 12px;
+    background: rgba(255, 255, 255, 0.5);
+    transform: translateX(-50%);
+  }
+  @keyframes floatUp {
+    0% { transform: translateY(0) rotate(0deg); opacity: 0.8; }
+    100% { transform: translateY(-110vh) rotate(15deg); opacity: 0; }
+  }
+
+  /* Contenedor principal estilo carta/cine */
+  .card-container {
+    position: relative;
+    z-index: 10;
+    width: 90%;
+    max-width: 480px;
+    background: rgba(25, 12, 25, 0.88);
+    border: 1px solid var(--gold);
+    border-radius: 20px;
+    padding: 30px 25px;
+    box-shadow: 0 0 35px rgba(255, 215, 0, 0.15), inset 0 0 15px rgba(0, 0, 0, 0.6);
+    text-align: center;
+    backdrop-filter: blur(10px);
+  }
+
+  h1, h2 {
+    color: var(--gold);
+    text-shadow: 0 0 10px rgba(255, 215, 0, 0.4);
+    margin-top: 0;
+    font-size: 24px;
+  }
+
+  p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #e0e0e0;
+    margin-bottom: 15px;
+  }
+
+  .highlight-text {
+    color: var(--gold-light);
+    font-weight: 600;
+  }
+
+  /* Botones */
+  #buttons-area {
+    margin-top: 25px;
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+    width: 100%;
+  }
+
+  button {
+    font-size: 16px;
+    font-weight: bold;
+    padding: 14px 24px;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: transform .15s ease, box-shadow .15s ease, background .2s ease;
+    user-select: none;
+    touch-action: manipulation;
+  }
+
+  .btn-yes {
+    background: linear-gradient(135deg, #ffd700, #ff8c00);
+    color: #000;
+    box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+    width: 100%;
+  }
+  .btn-yes:active { transform: scale(0.98); }
+
+  /* Inputs de fecha/hora */
+  input[type="datetime-local"] {
+    width: 85%;
+    padding: 12px;
+    font-size: 15px;
+    border-radius: 8px;
+    border: 1px solid var(--gold);
+    background: #111;
+    color: #fff;
+    margin: 18px 0;
+    text-align: center;
+  }
+
+  .action-btn {
+    background: linear-gradient(135deg, #28a745, #20c997);
+    color: white;
+    width: 100%;
+    margin-top: 10px;
+  }
+
+  .step { display: none; }
+  .step.active { display: block; }
+</style>
+</head>
+
+<body>
+
+  <div id="stars"></div>
+  <div class="balloon-container" id="balloons"></div>
+
+  <!-- Audio Player principal con tu archivo up.mp3 -->
+  <audio id="movieAudio" playsinline loop autoplay src="up.mp3"></audio>
+
+  <div class="card-container">
+
+    <!-- PASO 1: Mensaje de Disculpa e Invitación -->
+    <div id="step-1" class="step active">
+      <h1>🎈 Una aventura juntos... 🎈</h1>
+      <p>Susy, lamento mucho que hayamos pasado por este momento difícil. No quería que una discusión opacara lo bonito que estamos construyendo ni estos <b>5 meses</b> juntos.</p>
+      <p>Ninguna relación es perfecta, pero de verdad quiero hacer las cosas bien contigo, aprender y darle a nuestro proyecto todo el sentido y amor que merece.</p>
+      <p>Me gustaría mucho que nos regalemos un momento bonito para reconectar a la distancia. ¿Me acompañarías a ver <span class="highlight-text">Up</span> juntos?</p>
+      
+      <div id="buttons-area">
+        <button class="btn-yes" type="button" onclick="showStep('step-date')">Sí, me gustaría verla contigo ❤️</button>
+      </div>
+    </div>
+
+    <!-- PASO 2: Selección de Fecha/Hora para el Calendario -->
+    <div id="step-date" class="step">
+      <h2>📅 Elijamos el momento</h2>
+      <p>Selecciona el día y la hora en la que te sientas lista y con espacio para que nos conectemos a verla juntos:</p>
+      
+      <input type="datetime-local" id="customDateTime" value="2026-07-28T19:00">
+      
+      <button class="action-btn" onclick="scheduleDate()">Agendar en el calendario 📅</button>
+    </div>
+
+    <!-- PASO FINAL: Confirmación -->
+    <div id="step-final" class="step">
+      <h1>🎈 ¡Gracias por darme esta oportunidad!</h1>
+      <p>Se ha descargado el recordatorio para tu calendario.</p>
+      <p><i>"Gracias por la aventura, ahora te toca a ti vivir una nueva."</i></p>
+      <p>Te amo, mi vida. Nos vemos pronto para nuestra película.</p>
+    </div>
+
+  </div>
+
+<script>
+  // Fondo de estrellas
+  const starsContainer = document.getElementById('stars');
+  for (let i = 0; i < 40; i++) {
+    const star = document.createElement('div');
+    star.className = 'star';
+    star.style.width = `${Math.random() * 3 + 1}px`;
+    star.style.height = star.style.width;
+    star.style.left = `${Math.random() * 100}vw`;
+    star.style.top = `${Math.random() * 100}vh`;
+    star.style.animationDuration = `${Math.random() * 3 + 2}s`;
+    starsContainer.appendChild(star);
+  }
+
+  // Generador de Globos estilo Up
+  const balloonColors = ['#ff4b5c', '#ffb52e', '#2575fc', '#20bf6b', '#a55eea', '#ff78ae'];
+  const balloonsContainer = document.getElementById('balloons');
+  for (let i = 0; i < 25; i++) {
+    const balloon = document.createElement('div');
+    balloon.className = 'balloon';
+    balloon.style.backgroundColor = balloonColors[Math.floor(Math.random() * balloonColors.length)];
+    balloon.style.left = `${Math.random() * 100}vw`;
+    balloon.style.animationDuration = `${Math.random() * 4 + 6}s`;
+    balloon.style.animationDelay = `${Math.random() * 5}s`;
+    balloonsContainer.appendChild(balloon);
+  }
+
+  // Manejo de Audio
+  const audio = document.getElementById("movieAudio");
+  window.addEventListener('DOMContentLoaded', () => {
+    audio.play().catch(() => {
+      const startOnInteraction = () => {
+        audio.play();
+        window.removeEventListener('click', startOnInteraction);
+        window.removeEventListener('touchstart', startOnInteraction);
+      };
+      window.addEventListener('click', startOnInteraction);
+      window.addEventListener('touchstart', startOnInteraction);
+    });
+  });
+
+  function showStep(stepId) {
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));
+    document.getElementById(stepId).classList.add('active');
+  }
+
+  function formatICSDate(date) {
+    return date.toISOString().replace(/-|:|\.\d\d\d/g, "");
+  }
+
+  function downloadICS(title, description, startDate, endDate) {
+    const icsData = 
+`BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Cita de Pelicula Up//ES
+BEGIN:VEVENT
+SUMMARY:${title}
+DESCRIPTION:${description}
+DTSTART:${formatICSDate(startDate)}
+DTEND:${formatICSDate(endDate)}
+STATUS:CONFIRMED
+END:VEVENT
+END:VCALENDAR`;
+
+    const blob = new Blob([icsData], { type: 'text/calendar;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = window.URL.createObjectURL(blob);
+    link.setAttribute('download', 'cita_pelicula_up.ics');
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+
+    showStep('step-final');
+  }
+
+  function scheduleDate() {
+    const dateTimeVal = document.getElementById('customDateTime').value;
+    if (!dateTimeVal) return alert("Por favor selecciona una fecha y hora");
+
+    const startDate = new Date(dateTimeVal);
+    const endDate = new Date(startDate.getTime() + (2 * 60 * 60 * 1000));
+
+    downloadICS(
+      `🎈 Noche de Película (Up) con mi vida`,
+      `Cita especial a la distancia para ver Up juntos y compartir un momento bonito 🍿❤️`,
+      startDate,
+      endDate
+    );
+  }
+</script>
+
+</body>
+</html>
